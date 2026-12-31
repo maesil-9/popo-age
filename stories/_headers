@@ -2,3 +2,5 @@
   Cache-Control: public, max-age=31536000, immutable
 /play.js
   Cache-Control: public, max-age=31536000, immutable
+/ver.json
+  Cache-Control: no-store
