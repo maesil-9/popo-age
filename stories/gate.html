@@ -1,11 +1,11 @@
-<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>포포 스토리즈</title><link rel="canonical" href="https://popo-stories.pages.dev/"><style>html{background:#0b1020}</style></head><body><script>
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>포포 스토리즈</title><link rel="canonical" href="https://popostories.pages.dev/"><style>html{background:#0b1020}</style></head><body><script>
 /* 옛 주소에 남겨 두는 쪽지. 이 브라우저에 있던 계정과 설정을 들고 새 주소로 간다. 새 주소에 닿지 않으면 여기서 그대로 연다(stay) */
 (async () => {
-  const N = 'https://popo-stories.pages.dev', HV = ['https://popo-heaven.pages.dev/', 'https://popo-heaven.9-maesil.workers.dev/'], L = location, P = L.pathname.replace(/index(\.html)?$/, ''); let h = L.hash, q = L.search;
+  const N = 'https://popostories.pages.dev', HV = ['https://popo-heaven.pages.dev/', 'https://popo-heaven.9-maesil.workers.dev/'], L = location, P = L.pathname.replace(/index(\.html)?$/, ''); let h = L.hash, q = L.search;
   if (/^#k=/.test(h) && !HV.some(v => document.referrer.startsWith(v))) h = '';
   const c = new AbortController(), t = setTimeout(() => c.abort(), 5000);
   try { const r = await fetch(N + '/ver.json?' + Date.now(), { signal: c.signal, cache: 'no-store' }); if (!r.ok) throw 0; await r.json(); } catch (e) { L.replace(P.replace(/[^/]*$/, '') + 'stay' + q + h); return; } clearTimeout(t);
-  const o = {}; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (/^(popo|nemo)/.test(k)) o[k] = localStorage.getItem(k); } } catch (e) { }
+  const o = {}; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (/^(popo|nemo)/.test(k) && k !== 'popo-edge' && k !== 'popo-mv') o[k] = localStorage.getItem(k); } } catch (e) { }
   if (!Object.keys(o).length) { L.replace(N + P + q + h); return; }
   const pack = async s => { let b = new TextEncoder().encode(s), z = 0; try { b = new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer()); z = 1; } catch (e) { } let u = ''; for (let i = 0; i < b.length; i += 8192) u += String.fromCharCode(...b.subarray(i, i + 8192)); return z + btoa(u).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
   let s = await pack(JSON.stringify(o)); while (s.length > 200000) { const k = Object.keys(o).sort((a, b) => o[b].length - o[a].length)[0]; delete o[k]; s = await pack(JSON.stringify(o)); }
