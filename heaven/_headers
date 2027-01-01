@@ -1,0 +1,23 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Content-Security-Policy: frame-ancestors 'self'
+/*.woff2
+  Cache-Control: public, max-age=31536000, immutable
+/app.js
+  Cache-Control: public, max-age=31536000, immutable
+/app.css
+  Cache-Control: public, max-age=31536000, immutable
+/brain.js
+  Cache-Control: public, max-age=31536000, immutable
+/webpfall.js
+  Cache-Control: public, max-age=604800
+/webp_enc.wasm
+  Cache-Control: public, max-age=604800
+/g/*/og.jpg
+  Cache-Control: public, max-age=604800
+/g/*/icon.png
+  Cache-Control: public, max-age=604800
+/ver.json
+  Cache-Control: no-store
+  Access-Control-Allow-Origin: *
